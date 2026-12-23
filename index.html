@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; font-src 'self'; img-src 'self' data: blob:; worker-src 'self' blob:; connect-src 'self' wss: https://validator.nymtech.net; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="x-dns-prefetch-control" content="off">
+<meta name="description" content="Put a dated seal on BNB Chain without showing who paid for it or where it was sent from.">
+<title>No Return Address</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='6' width='28' height='20' fill='%23f6f8fc' stroke='%231b2a52' stroke-width='2'/%3E%3Crect x='21' y='9' width='6' height='7' fill='%23d9432f'/%3E%3C/svg%3E">
+  <script type="module" crossorigin src="./assets/index-QcEJP9JR.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/config-CY97qB_0.css">
+</head>
+<body>
+<header class="top">
+  <a class="name" href="#post">No Return Address</a>
+  <nav aria-label="Sections">
+    <a href="#post">Post a letter</a>
+    <a href="#check">Check a letter</a>
+    <a href="#road">The road</a>
+  </nav>
+  <p class="road-state" id="roadState" role="status" data-state="down">Road closed</p>
+</header>
+
+<main>
+  <section id="post" class="view">
+    <div class="pitch">
+      <h1>Prove you knew it on this day. Leave no return address.</h1>
+      <p>Your file stays on this device. Only its seal, a 32-byte fingerprint, goes to BNB Chain. A sponsor pays the gas, and the Nym mixnet carries it, so neither your wallet history nor your internet address travels with it.</p>
+    </div>
+
+    <div class="envelope" id="envelope">
+      <div class="corner">
+        <span>Return address</span>
+        <i></i><i></i><i></i>
+        <b>Left blank</b>
+      </div>
+      <div class="stamp-area">
+        <div class="stamp"><strong>0</strong><span>BNB</span><small>Postage paid by the gas sponsor</small></div>
+        <svg class="postmark" id="postmark" viewBox="0 0 220 220" role="img" aria-label="" hidden>
+          <defs><path id="ring" d="M110 110 m-82 0 a82 82 0 1 1 164 0 a82 82 0 1 1 -164 0"/></defs>
+          <circle cx="110" cy="110" r="102"/><circle cx="110" cy="110" r="68"/>
+          <text class="ring"><textPath href="#ring" id="pmRing" textLength="500">BNB SMART CHAIN TESTNET</textPath></text>
+          <text x="110" y="100" id="pmDay">-</text><text x="110" y="128" id="pmTime">-</text>
+        </svg>
+      </div>
+
+      <div class="address" id="address">
+        <label class="drop" id="drop">
+          <input type="file" id="file">
+          <span class="drop-main">Choose a file, or drop it here</span>
+          <span class="drop-sub">It is read on this device and never uploaded.</span>
+        </label>
+        <div class="sealed" id="sealed" hidden>
+          <p class="fileline"><span id="fileName"></span> <button type="button" class="plain" id="changeFile">Change file</button></p>
+          <p class="seal-label">Seal</p>
+          <p class="seal" id="sealText"></p>
+        </div>
+      </div>
+
+      <div class="counter" id="counter">
+        <div class="when">
+          <label for="delay">Post it</label>
+          <select id="delay">
+            <option value="0">as soon as the road is open</option>
+            <option value="10">at a random moment within 10 minutes</option>
+            <option value="60">at a random moment within an hour</option>
+          </select>
+        </div>
+        <details class="again">
+          <summary>I have posted before</summary>
+          <p>Open your sender's stub to add this letter under the same number.</p>
+          <label>Stub file <input type="file" id="stubFile" accept=".json"></label>
+          <label>Passphrase <input type="password" id="stubPass" autocomplete="off"></label>
+          <button type="button" class="second" id="stubOpen">Open stub</button>
+          <p id="stubState" role="status"></p>
+        </details>
+        <button type="button" class="main" id="postBtn" disabled>Post this letter</button>
+      </div>
+      <ol class="steps" id="steps" hidden></ol>
+      <p class="trouble" id="trouble" role="alert" hidden></p>
+    </div>
+
+    <div class="receipt" id="receipt" hidden>
+      <div>
+        <h2>Posted by sender <span id="sender"></span></h2>
+        <p>The seal is in block <span id="block"></span>. Keep two papers. Without the slip and the unchanged file, nobody can open this letter, including you.</p>
+        <button type="button" class="plain" id="another">Seal another file under this number</button>
+      </div>
+      <div class="papers">
+        <article>
+          <h3>Opening slip</h3>
+          <p>Hand it over with the file on the day you choose to speak. It proves the date. It cannot post anything.</p>
+          <button type="button" class="main" id="saveSlip">Save opening slip</button>
+        </article>
+        <article>
+          <h3>Sender's stub</h3>
+          <p>Lets you post again under the same number. It holds a key, so it is locked with a passphrase.</p>
+          <label>Passphrase, 10 characters or more <input type="password" id="lockPass" autocomplete="new-password"></label>
+          <button type="button" class="second" id="saveStub">Lock and save stub</button>
+          <p id="lockState" role="status"></p>
+        </article>
+      </div>
+    </div>
+
+    <section class="sees" aria-labelledby="seesTitle">
+      <h2 id="seesTitle">Who sees what</h2>
+      <table>
+        <thead><tr><th scope="col">Who</th><th scope="col">Sees</th><th scope="col">Does not see</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Anyone reading the chain</th><td>A new key, a seal, a block time, a sponsor's payment</td><td>A funding wallet, a file name, the file</td></tr>
+          <tr><th scope="row">The gas sponsor and the nodes</th><td>The same, and the address of a Nym exit</td><td>Your internet address</td></tr>
+          <tr><th scope="row">Nym's entry gateway</th><td>Your internet address, and that you use Nym</td><td>Which site you reach or what you send</td></tr>
+          <tr><th scope="row">The site that serves this page</th><td>Your internet address, when the page loads</td><td>Whether you posted, or what</td></tr>
+          <tr><th scope="row">Whoever you give the file to</th><td>The file, and whatever is written inside it</td><td>Nothing is hidden from them</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </section>
+
+  <section id="check" class="view" hidden>
+    <div class="pitch">
+      <h1>Was this file really sealed that day?</h1>
+      <p>Bring the file and its opening slip. The check runs on this device. The block is read over the mixnet and compared between two nodes, so nobody learns which letter you are asking about from where.</p>
+    </div>
+    <div class="desk">
+      <label>File <input type="file" id="chkFile"></label>
+      <label>Opening slip <input type="file" id="chkSlip" accept=".json"></label>
+      <button type="button" class="main" id="chkBtn">Check this letter</button>
+      <p class="trouble" id="chkTrouble" role="alert" hidden></p>
+    </div>
+    <div class="verdict" id="verdict" role="status" hidden></div>
+  </section>
+
+  <section id="road" class="view" hidden>
+    <div class="pitch">
+      <h1>Every request, and the road it took.</h1>
+      <p>The app has one function that can reach the network, and it only knows the mixnet. If the tunnel is down, nothing is sent.</p>
+    </div>
+    <div class="road-tools">
+      <button type="button" class="main" id="openRoad">Open the road</button>
+      <button type="button" class="second" id="escape">Try to go around the mixnet</button>
+      <button type="button" class="second" id="saveReport">Save routing report</button>
+    </div>
+    <div class="exits" id="exits" hidden></div>
+    <div class="log-wrap"><table class="log">
+      <thead><tr><th scope="col">Request</th><th scope="col">Host</th><th scope="col">Road</th><th scope="col">Tries</th><th scope="col">Time</th></tr></thead>
+      <tbody id="log"><tr class="none"><td colspan="5">No requests yet. Post or check a letter and each one appears here.</td></tr></tbody>
+    </table></div>
+    <h2>What still travels in the open</h2>
+    <table>
+      <thead><tr><th scope="col">Connection</th><th scope="col">Why</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">validator.nymtech.net</th><td>The list of Nym gateways. It learns that this address uses Nym.</td></tr>
+        <tr><th scope="row">One Nym entry gateway</th><td>The first hop into the mixnet. It learns the same.</td></tr>
+        <tr><th scope="row">This page</th><td>Loading it shows your address to its host. Run a downloaded copy to avoid that.</td></tr>
+      </tbody>
+    </table>
+    <p>The <a href="proof.html">address test</a> asks an echo service what it sees, once directly and once through the mixnet. It is a separate page because it needs a direct connection, which this page forbids.</p>
+  </section>
+</main>
+<footer><p>Test network build. Dates come from BNB Smart Chain testnet blocks, which carry no guarantee of permanence.</p></footer>
+</body>
+</html>

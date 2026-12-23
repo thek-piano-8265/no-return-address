@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; font-src 'self'; img-src 'self' data: blob:; worker-src 'self' blob:; connect-src 'self' wss: https://validator.nymtech.net https://api.ipify.org https://bsc-testnet-rpc.publicnode.com; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Address test: No Return Address</title>
+  <script type="module" crossorigin src="./assets/proof-CW6ADWSP.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/config-CY97qB_0.css">
+</head>
+<body>
+<header class="top"><a class="name" href="index.html">No Return Address</a><nav><a href="index.html#road">Back to the road</a></nav></header>
+<main><section class="view">
+  <div class="pitch"><h1>What address does the other side see?</h1>
+  <p>This page asks one echo service twice, first through the mixnet and then directly. It also times the same chain request on both roads. The direct request shows your real address to the echo service and the node, so this page never handles a letter.</p></div>
+  <div class="road-tools"><button type="button" class="main" id="run">Run the address test</button></div>
+  <p id="state" role="status"></p>
+  <table id="out" hidden><thead><tr><th scope="col">Road</th><th scope="col">Address seen by the echo service</th><th scope="col">Echo</th><th scope="col">Chain request, middle of 5</th></tr></thead><tbody id="rows"></tbody></table>
+  <p id="verdict"></p>
+</section></main>
+</body></html>
